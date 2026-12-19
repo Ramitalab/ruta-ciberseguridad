@@ -1,0 +1,41 @@
+title: Descarga o intérprete ejecutado como root registrado por auditd
+id: 5c96c527-3f5b-40cf-a2e0-5f5632b76312
+status: experimental
+description: Detecta la ejecución como root, por una persona que inició sesión, de herramientas de descarga o conexión (curl, wget, nc, ncat, socat) y de intérpretes comunes (python, perl, ruby, php, node, lua). Es el patrón típico de quien baja y corre una herramienta con privilegios. Depende de las reglas de blue-team/detecciones/auditd, que marcan esos comandos con la clave root_cmd.
+references:
+    - https://github.com/SigmaHQ/sigma-specification
+    - https://attack.mitre.org/techniques/T1105/
+author: Proyecto ruta-ciberseguridad
+date: 2026-12-19
+tags:
+    - attack.command-and-control
+    - attack.t1105
+    - attack.execution
+    - attack.t1059
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: SYSCALL
+        key: root_cmd
+        exe|endswith:
+            - '/curl'
+            - '/wget'
+            - '/nc'
+            - '/ncat'
+            - '/socat'
+            - '/python'
+            - '/python2'
+            - '/python3'
+            - '/perl'
+            - '/ruby'
+            - '/php'
+            - '/node'
+            - '/lua'
+    condition: selection
+falsepositives:
+    - Scripts de instalación o actualización que descargan con curl o wget (por ejemplo, instaladores de repositorios o de agentes)
+    - Herramientas de administración escritas en Python o Perl que se ejecutan con sudo
+    - Quien administra el equipo probando conectividad con nc
+level: medium
