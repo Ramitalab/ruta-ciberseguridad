@@ -6,7 +6,7 @@ Reglas para darte cuenta de que algo pasó. Son pocas a propósito: cada una sal
 |---|---|---|---|
 | [`suricata/`](suricata/) | [Suricata](https://suricata.io) | Tráfico de red | 4 |
 | [`auditd/`](auditd/) | auditd (kernel de Linux) | Lo que pasa en tu equipo | 13 |
-| [`sigma/`](sigma/) | [Sigma](https://sigmahq.io) (formato portable) | Registros de auditd y de SSH | 5 |
+| [`sigma/`](sigma/) | [Sigma](https://sigmahq.io) (formato portable) | Registros de auditd y de SSH | 6 |
 
 ## Suricata
 
@@ -53,7 +53,7 @@ sudo aureport -x --summary      # qué programas se ejecutaron y cuántas veces
 
 ## Sigma
 
-Sigma es un formato común: la misma regla se convierte a la consulta de cada producto (Elastic, Splunk, Loki, grep). Las cuatro reglas `auditd_*` dependen de las claves de la tabla anterior; `sshd_ingreso_con_contrasena.yml` lee el registro de SSH.
+Sigma es un formato común: la misma regla se convierte a la consulta de cada producto (Elastic, Splunk, Loki, grep). Las cinco reglas `auditd_*` dependen de las claves de la tabla anterior; `sshd_ingreso_con_contrasena.yml` lee el registro de SSH.
 
 ```bash
 sigma check blue-team/detecciones/sigma/          # validar
@@ -62,7 +62,7 @@ sigma convert -t <destino> blue-team/detecciones/sigma/   # convertir (requiere 
 
 En Kali el comando del paquete se llama `sigma-cli` en vez de `sigma`.
 
-Las cinco pasan `sigma check` sin observaciones (sigma-cli 4.0 y 4.1). Todavía **no** se probaron convertidas contra un SIEM real.
+Las seis pasan `sigma check` sin observaciones (las cinco primeras con sigma-cli 4.0, 4.1 y 4.2; la de `root_cmd` solo se probó con 4.2). Todavía **no** se probaron convertidas contra un SIEM real.
 
 ## Lo que no se detecta con reglas
 
