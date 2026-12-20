@@ -5,6 +5,7 @@ description: Detecta la ejecución como root, por una persona que inició sesió
 references:
     - https://github.com/SigmaHQ/sigma-specification
     - https://attack.mitre.org/techniques/T1105/
+    - https://attack.mitre.org/techniques/T1059/
 author: Proyecto ruta-ciberseguridad
 date: 2026-12-19
 tags:
@@ -16,24 +17,26 @@ logsource:
     product: linux
     service: auditd
 detection:
-    selection:
+    selection_clave:
         type: SYSCALL
         key: root_cmd
+    selection_exe_exacto:
         exe|endswith:
             - '/curl'
             - '/wget'
             - '/nc'
             - '/ncat'
-            - '/socat'
-            - '/python'
-            - '/python2'
-            - '/python3'
             - '/perl'
+            - '/node'
+    selection_exe_versionado:
+        exe|contains:
+            - '/python'
             - '/ruby'
             - '/php'
-            - '/node'
             - '/lua'
-    condition: selection
+            - '/nc.'
+            - '/socat'
+    condition: selection_clave and 1 of selection_exe_*
 falsepositives:
     - Scripts de instalación o actualización que descargan con curl o wget (por ejemplo, instaladores de repositorios o de agentes)
     - Herramientas de administración escritas en Python o Perl que se ejecutan con sudo

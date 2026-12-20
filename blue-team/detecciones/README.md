@@ -62,7 +62,7 @@ sigma convert -t <destino> blue-team/detecciones/sigma/   # convertir (requiere 
 
 En Kali el comando del paquete se llama `sigma-cli` en vez de `sigma`.
 
-Las seis pasan `sigma check` sin observaciones (sigma-cli 4.0, 4.1 y 4.2). Todavía **no** se probaron convertidas contra un SIEM real.
+Las seis pasan `sigma check` sin observaciones (las cinco primeras con sigma-cli 4.0, 4.1 y 4.2; la de `root_cmd` solo se probó con 4.2). Todavía **no** se probaron convertidas contra un SIEM real.
 
 ## Lo que no se detecta con reglas
 
